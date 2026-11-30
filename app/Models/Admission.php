@@ -125,7 +125,9 @@ class Admission extends Model implements OperationalEvent
 
         if ($user->hasRole('lab')) {
             return $query->where(function ($q) {
-                $q->has('tests')->where('status', '!=', Status::closed->value);
+                $q->whereHas('tests', function ($q2) {
+                    $q2->where('status', '!=', Status::closed->value);
+                })->orHas('plan.tests');
             });
         }
 
