@@ -11,7 +11,7 @@
             </tr>
             <thead>
             <tbody>
-                @forelse(($visit?->authorizations ?? [])as $i => $auth)
+                @forelse(($visit?->authorizations ?? []) as $i => $auth)
                     <tr>
                         <td>{{ $auth->authorization_code }}</td>
                         <td>{{ $auth->requested_amount }}</td>
