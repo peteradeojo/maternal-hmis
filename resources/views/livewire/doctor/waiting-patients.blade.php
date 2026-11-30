@@ -11,7 +11,6 @@
                     <th>Card type</th>
                     <th>Visit Type</th>
                     <th>Date & Time</th>
-                    <th></th>
                 </x-slot:thead>
                 <tbody></tbody>
             </x-datatables>
@@ -28,7 +27,10 @@
                 serverSide: true,
                 ajax: "{{ route('api.doctor.consultations') }}",
                 columns: [{
-                        data: 'patient.p_name',
+                        // data: 'patient.p_name',
+                        data: (row) =>
+                            `<a href="{{ route('doctor.treat', ':id') }}" class="link">${row.patient.p_name}</a>`
+                            .replace(':id', row.id),
                         name: 'patient.name'
                     },
                     {
@@ -46,11 +48,6 @@
                     {
                         data: (row) => parseDateFromSource(row.created_at),
                         name: 'created_at'
-                    },
-                    {
-                        data: (row) =>
-                            `<a href="{{ route('doctor.treat', ':id') }}" class="link">Start Visit</a>`
-                            .replace(':id', row.id)
                     }
                 ],
                 responsive: true,
