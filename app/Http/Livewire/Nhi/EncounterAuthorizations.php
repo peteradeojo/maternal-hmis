@@ -2,7 +2,6 @@
 
 namespace App\Http\Livewire\Nhi;
 
-use App\Interfaces\OperationalEvent;
 use App\Models\InsuranceAuthorization;
 use App\Models\Visit;
 use Livewire\Attributes\Validate;
@@ -61,9 +60,9 @@ class EncounterAuthorizations extends Component
             'requested_amount' => $this->requested_amount,
             'approved_amount' => $this->approved_amount,
         ]);
-        $this->visit->refresh()->load('authorizations'); //->authorizations->refresh();
+        $this->visit->refresh()->load('authorizations'); // ->authorizations->refresh();
 
-        $this->reset();
+        $this->reset(['authorization_code', 'approved_amount', 'requested_amount']);
     }
 
     public function deleteAuthorization($id)
