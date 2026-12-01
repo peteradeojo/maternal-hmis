@@ -61,7 +61,6 @@ class EncounterAuthorizations extends Component
             'approved_amount' => $this->approved_amount,
         ]);
         $this->visit->refresh()->load('authorizations'); // ->authorizations->refresh();
-
         $this->reset(['authorization_code', 'approved_amount', 'requested_amount']);
     }
 

@@ -18,8 +18,9 @@
                 <tr>
                     <th>Patient</th>
                     <th>Card Number</th>
+                    <th>Insurance No.</th>
                     <th>Date</th>
-                    <th></th>
+                    <th>Authorization Codes</th>
                 </tr>
             </thead>
             <tbody>
@@ -64,6 +65,9 @@
                         name: 'insurance',
                         ordering: true
                     },
+                    {
+                        data: 'authorization_codes',
+                    }
                 ],
                 ordering: false,
             });

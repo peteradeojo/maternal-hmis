@@ -41,7 +41,7 @@ class Visit extends Model implements LocationAware, OperationalEvent
 
     protected $with = ['visit', 'insurance'];
 
-    protected $appends = ['can_check_out', 'type'];
+    protected $appends = ['can_check_out', 'type', 'authorization_codes'];
 
     protected $casts = [];
 
@@ -234,4 +234,10 @@ class Visit extends Model implements LocationAware, OperationalEvent
     // {
     //     return $this->morphMany(InsuranceAuthorization::class);
     // }
+    public function authorizationCodes(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => implode(', ', $this->authorizations->map(fn ($e) => $e->authorization_code)->toArray()),
+        );
+    }
 }
