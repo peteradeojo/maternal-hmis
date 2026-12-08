@@ -42,7 +42,7 @@
                                 {{ $patient->visits->where('created_at', '>=', date('Y-01-01'))->count() }}
                             </span>
                             <span>
-                                Last visit: {{ $patient->visits->latest()->first()?->created_at }}
+                                Last visit: {{ $patient->visits->first()?->created_at }}
                             </span>
                         </button>
                         <button class="rounded bg-teal-400 hover:text-white hover:scale-[1.04] duration-200" id="edit-patient">
