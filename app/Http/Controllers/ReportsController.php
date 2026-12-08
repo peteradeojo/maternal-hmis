@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Visit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -43,5 +44,14 @@ class ReportsController extends Controller
                     on dg.ddate = sr.month", [$from, $to, $interval, "%$search%"]);
 
         return view('reports.diagnoses', compact('form', 'data'));
+    }
+
+    public function insuranceReports(Request $request)
+    {
+        $date = today()->subDay();
+        $now = today();
+        $data = Visit::query()->join('patients p', 'p.id', '=', 'visits.patient_id')->whereBetween('created_at', [$date, $now]);
+
+        return view('reports.insurance', compact('date', 'data'));
     }
 }

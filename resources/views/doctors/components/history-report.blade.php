@@ -84,3 +84,22 @@
 </table>
 @endempty
 </div>
+
+<div class="pt-4">
+<p class="text-lg bold">Treatment Plans</p>
+@empty($visit->treatment_plans->toArray())
+<p>No treatment plan</p>
+@else
+<div class="grid gap-y-2">
+@foreach ($visit->treatment_plans as $plan)
+<p class="bg-gray-100 p-2">
+    {!! nl2br($plan) !!}
+    <br />
+    <span class="text-xs text-red-500">Consultant: {{ $plan->user->name }}
+        <br />
+        {{ $plan->created_at->format('Y-m-d h:i A') }}</span>
+</p>
+@endforeach
+</div>
+@endempty
+</div>

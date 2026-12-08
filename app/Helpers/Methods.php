@@ -38,6 +38,7 @@ function getRouteMap()
             'label' => ['Records', 'fa-folder-open'],
             'routes' => [
                 'Patients' => [route('records.patients'), 'fa-person', null],
+                'History' => [route('records.history'), 'fa-check', null],
                 'Admissions' => [route('records.admissions'), 'fa-bed', null],
                 'Appointments' => [route('records.appointments'), 'fa-clock', null],
             ],
@@ -127,6 +128,7 @@ function getRouteMap()
             'label' => ['Reports', ''],
             'routes' => [
                 'Diagnosis Reports' => [route('reports.diagnoses')],
+                'Insurance Reports' => [route('reports.insurance')],
             ],
         ],
     ];

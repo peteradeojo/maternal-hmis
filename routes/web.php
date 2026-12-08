@@ -104,6 +104,7 @@ Route::middleware(['auth', 'active_users'])->group(function () {
 
     Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('diagnoses', [ReportsController::class, 'diagnosisReports'])->name('diagnoses');
+        Route::get('insurance-activity', [ReportsController::class, 'insuranceReports'])->name('insurance');
         Route::post('diagnoses', [ReportsController::class, 'diagnosisReports'])->name('diagnoses');
     });
 });

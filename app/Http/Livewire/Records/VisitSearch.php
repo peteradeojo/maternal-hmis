@@ -11,25 +11,38 @@ class VisitSearch extends Component
 
     public $number_query;
 
-    public $visits;
+    public $visits = [];
+
+    public $from;
+
+    public $to;
+
+    public function mount()
+    {
+        $this->from = now()->format('Y-m-d');
+        $this->search();
+    }
 
     public function search()
     {
-        if (empty($this->name_query) && empty($this->number_query)) {
-            $this->visits = null;
-
-            return;
-        }
-
         $this->visits = Visit::with(['patient'])->whereHas('patient', function ($q) {
-            if (! empty($this->name_query)) {
-                $q->where('name', 'like', "%{$this->name_query}%");
-            }
+            $q->when(! empty($this->name_query), fn ($q) => $q->where('name', 'ilike', "{$this->name_query}%"));
+            $q->when(! empty($this->number_query), fn ($q) => $q->where('name', 'ilike', "{$this->number_query}%"));
+        })->when(! empty($this->from), function ($query) {
+            $query->whereRaw("to_char(created_at, 'yyyy-mm-dd') >= ?", [$this->from]);
+        })->when(! empty($this->to), function ($query) {
+            $query->whereRaw("to_char(created_at, 'yyyy-mm-dd') <= ?", [$this->to]);
+        })->get();
+    }
 
-            if (! empty($this->number_query)) {
-                $q->Where('card_number', 'like', "{$this->number_query}");
-            }
-        })->latest()->limit(30)->get();
+    public function updatedFrom()
+    {
+        $this->search();
+    }
+
+    public function updatedTo()
+    {
+        $this->search();
     }
 
     public function render()
