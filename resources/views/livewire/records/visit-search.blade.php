@@ -57,14 +57,18 @@
                 var link = $(this);
                 const id = link.data('visit');
 
-                axios.get("{{ route('doctor.visit', ':id') }}?brief".replace(':id', id)).then((data) => {
-                    useGlobalModal((a) => {
-                        a.find(MODAL_TITLE).text(id);
+                useGlobalModal((a) => {
+                    a.find(MODAL_TITLE).text(id);
+                    axios.get("{{ route('doctor.visit', ':id') }}?brief".replace(':id', id)).then((
+                        data) => {
                         a.find(MODAL_BODY).html(data.data);
+                    }).catch((err) => {
+                        console.error(err);
+                        a.find(MODAL_BODY).html(
+                            "<p class='text-red-500 text-xl font-semibold'>Oops</p>"
+                        );
                     });
-                }).catch((err) => {
-                    console.error(err);
-                })
+                });
             });
         });
     </script>
