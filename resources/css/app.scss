@@ -104,7 +104,7 @@
     }
 
     .card {
-        @apply p-4 container bg-white;
+        @apply p-4 container bg-white rounded-md shadow shadow-[#333];
 
         & > .header {
             padding: 8px 6px;
@@ -350,4 +350,9 @@
     .h1 {
         @apply font-bold text-2xl;
     }
+}
+
+.nav-item a,
+.nav-item div {
+    @apply p-1 rounded-md hover:bg-black/10;
 }
