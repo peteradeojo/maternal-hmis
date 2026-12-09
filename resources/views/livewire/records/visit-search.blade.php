@@ -35,8 +35,9 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($visits as $visit)
+                    @foreach ($visits as $n => $visit)
                         <tr>
+                            <td>{{ $n + 1 }}</td>
                             <td>{!! $visit->patient->p_name !!}</td>
                             <td>{{ $visit->patient->card_number }}</td>
                             <td>{{ $visit->created_at->format('Y-m-d h:i A') }}</td>
