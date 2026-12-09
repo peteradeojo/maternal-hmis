@@ -27,6 +27,7 @@
             <table class="table">
                 <thead>
                     <tr>
+                        <th>S/N</th>
                         <th>Name</th>
                         <th>Card Number</th>
                         <th>Date</th>
