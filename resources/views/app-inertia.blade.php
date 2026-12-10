@@ -25,7 +25,8 @@
 </head>
 
 {{-- <body class="h-dvh grid place-items-center"> --}}
-<body class="h-dvh grid place-items-center" x-init="chat_open = localStorage.getItem('chat_open', '0') == 1;" x-data="{
+
+<body class="h-dvh grid bg-blue-100 place-items-center" x-init="chat_open = localStorage.getItem('chat_open', '0') == 1;" x-data="{
     chat_open: false,
     myId: {{ auth()->user()->id }},
     setChat(value) {
@@ -58,8 +59,8 @@
 }">
     <x-loader />
 
-    <div id="app-content" class="h-dvh hidden place-items-center" x-data="{ aside: false }" @closeModal.window="removeGlobalModal"
-    x-init="aside = (localStorage.getItem('aside') || 'true') === 'true'">
+    <div id="app-content" class="h-dvh hidden place-items-center" x-data="{ aside: false }"
+        @closeModal.window="removeGlobalModal" x-init="aside = (localStorage.getItem('aside') || 'true') === 'true'">
         {{-- Navigations --}}
         {{-- Mobile nav --}}
         <div class="sticky top-0 w-full z-[50] sm:hidden">
@@ -109,33 +110,10 @@
         </div>
 
         {{-- Large Nav --}}
-        <aside
-            class="hidden sm:block z-50 fixed left-0 transition-[width] duration-[500ms] h-screen bg-gray-800 overflow-auto"
-            x-cloak :class="{ 'w-[16%]': aside, 'w-[5%]': !aside }" x-transition>
-            {{-- <div class="sticky top-0">
-                    <div class="bg-white p-2 flex" :class="aside ? 'justify-end' : 'justify-center'">
-                        <button x-show="!aside" x-on:click="aside = true;localStorage.setItem('aside', aside)"
-                            class="btn btn-sm rounded-full" title="Open">
-                            <span class="text-xl"><i class="fa fa-book-open"></i></span>
-                        </button>
-                        <button x-show="aside" x-on:click="aside = false;localStorage.setItem('aside', aside)"
-                            class="btn btn-sm rounded-full" title="Close">
-                            <span class="text-xl"><i class="fa fa-xmark"></i></span>
-                        </button>
-                    </div>
-                </div> --}}
-            <div class="bg-white p-2 text-center">
-                <img src="https://ui-avatars.com/api/?name={{ session(config('app.generic_doctor_id')) ?? auth()->user()->name }}"
-                    alt="" class="rounded-full w-12 m-auto">
-                <p x-show="aside" class="font-bold">
-                    {{ session(config('app.generic_doctor_id')) ?? auth()->user()->name }}</p>
-                <p x-show="aside">{{ auth()->user()->department->name }}</p>
-            </div>
-            @include('components.sidebar')
-        </aside>
+        @include('components.sidebar')
+        {{-- End Large Nav --}}
 
-        <main
-            class="w-screen bg-blue-100 min-h-screen overflow-y-auto transition-[margin] duration-[500ms] printable print:ml-0"
+        <main class="w-screen min-h-screen overflow-y-auto transition-[margin] duration-[500ms] printable print:ml-0"
             x-cloak x-bind:class="aside ? 'sm:ml-[16%]' : 'sm:ml-[5%]'">
             <div class="flex-center p-2 justify-end gap-x-4 print:hidden">
                 <a href="{{ route('dropbox') }}">
@@ -195,13 +173,16 @@
         </div>
 
         <div x-show="chat_selected == false" class="p-1 bg-white flex-1 min-h-0 flex flex-col overflow-y-auto">
-            <input type="search" class="form-control" x-on:keyup="const value=$event.target.value.toLowerCase();$event.target.nextElementSibling.querySelectorAll('li').forEach((el) => {
+            <input type="search" class="form-control"
+                x-on:keyup="const value=$event.target.value.toLowerCase();$event.target.nextElementSibling.querySelectorAll('li').forEach((el) => {
                  el.querySelector('span').innerText.toLowerCase().includes(value) == false ? el.classList.add('hidden') : el.classList.remove('hidden');
-            })" id="filter-users" placeholder="Search user" />
+            })"
+                id="filter-users" placeholder="Search user" />
 
             <ul id="list-of-users" class="">
                 <template x-for="user in online_users">
-                    <li @click="selectChat(user)" data-id="${user.id}" data-name="${user.name}" data-dept="${user.department.name}" class='p-2 flex flex-col hover:bg-gray-400'">
+                    <li @click="selectChat(user)" data-id="${user.id}" data-name="${user.name}"
+                        data-dept="${user.department.name}" class='p-2 flex flex-col hover:bg-gray-400'">
                         <span x-text="user.name"></span>
                         <span class="text-xs" x-text="user.department"></span>
                     </li>
@@ -219,8 +200,7 @@
                     if (res.ok) {
                         window.location.href = "https://portal.lan";
                     }
-                } catch (error) {
-                }
+                } catch (error) {}
             }
         })();
     </script>

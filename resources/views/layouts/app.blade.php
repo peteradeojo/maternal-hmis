@@ -113,36 +113,8 @@
 
 
         {{-- Large Nav --}}
-        {{-- <aside
-            class="hidden sm:block z-50 fixed left-0 transition-[width] duration-[500ms] h-screen bg-primary overflow-auto"
-            x-cloak :class="{ 'w-[16%]': aside, 'w-[5%]': !aside }" x-transition>
-            <div class="p-2 text-center">
-                <img src="https://ui-avatars.com/api/?name={{ session(config('app.generic_doctor_id')) ?? auth()->user()->name }}"
-                    alt="" class="rounded-full w-12 m-auto">
-                <p x-show="aside" class="font-bold">
-                    {{ session(config('app.generic_doctor_id')) ?? auth()->user()->name }}</p>
-                <p x-show="aside">{{ auth()->user()->department->name }}</p>
-            </div>
-            @include('components.sidebar')
-        </aside> --}}
-        <aside
-            class="hidden sm:block z-50 fixed place-items-center left-0 no-scrollbar transition-[width] p-4 duration-500 h-screen overflow-auto"
-            x-cloak :class="{ 'w-[18%]': aside, 'w-[5%]': !aside }" x-transition>
-
-            <div class='rounded-[16px] w-full shadow-md shadow-black/75 bg-green-300/65'>
-                <div class="p-2 text-center">
-                    <img src="https://ui-avatars.com/api/?name={{ session(config('app.generic_doctor_id')) ?? auth()->user()->name }}"
-                        alt="" class="rounded-full w-12 m-auto">
-                    <p x-show="aside" class="font-bold">
-                        {{ session(config('app.generic_doctor_id')) ?? auth()->user()->name }}</p>
-                    <p x-show="aside">{{ auth()->user()->department->name }}</p>
-                </div>
-                @include('components.sidebar')
-            </div>
-
-        </aside>
+        @include('components.sidebar')
         {{-- End Large Nav --}}
-
 
         <main class="w-screen min-h-screen overflow-y-auto transition-[margin] duration-[500ms] printable print:ml-0"
             x-cloak x-bind:class="aside ? 'sm:ml-[18%]' : 'sm:ml-[5%]'">

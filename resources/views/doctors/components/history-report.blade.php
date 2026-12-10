@@ -13,22 +13,26 @@
                 <tr>
                     <td>{{ $history->presentation }}</td>
                     <td>{{ $history->duration }}</td>
+                    <td>{{ $history->recorder?->recorder }}</td>
+                    @dump($history->recorder)
                 </tr>
             @empty
                 <p>No records</p>
             @endforelse
-
         </tbody>
     </table>
 </div>
 
-<div class="pt-4">
+<div class="pt-4 grid gap-y-4">
     <p class="text-lg bold">Diagnoses</p>
 @empty($visit->diagnoses->toArray())
     <p>No records</p>
 @else
     @foreach ($visit->diagnoses as $diagnosis)
-        <p>{{ $diagnosis->diagnoses }}</p>
+        <p class='p-2 bg-gray-100'>
+            {{ $diagnosis->diagnoses }}<br />
+            <small>{{ $diagnosis->consultant->name }}</small>
+        </p>
     @endforeach
 @endempty
 </div>
