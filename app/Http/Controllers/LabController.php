@@ -19,7 +19,8 @@ class LabController extends Controller
 {
     public static $ancBookingTests = ['URINALYSIS', 'PCV', 'GENOTYPE', 'HIV STATUS', 'BLOOD GROUP', 'VDRL', 'RHESUS', 'Hepatitis'];
 
-    public static $ancFollowupTests = ['URINALYSIS', 'PCV'];
+    /* public static $ancFollowupTests = ['URINALYSIS', 'PCV']; */
+    public static $ancFollowupTests = ['URINALYSIS'];
 
     private function processTests(Request $request, $data, GeneralVisit|AncVisit $visit)
     {

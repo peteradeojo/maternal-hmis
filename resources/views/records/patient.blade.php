@@ -85,6 +85,8 @@
                         <p><b>Category:</b>
                             {{ preg_replace('/_/', ' ', $patient->antenatalProfiles[0]?->card_type ?? '') }}</p>
                         <p><b>Registration Date:</b> {{ $patient->antenatalProfiles[0]?->created_at->format('Y-m-d') }}</p>
+                        <p><b>Gestational Age:</b> {{ $patient->anc_profile->maturity() }} <b>LMP:</b>
+                            {{ $patient->anc_profile->lmp?->format('Y-m-d') ?? 'No LMP' }}</p>
                         <p><b>Status: </b> {{ Status::tryFrom($patient->anc_profile->status)?->name }} | <a href="#"
                                 class="link" id="close-anc-profile"
                                 data-id="{{ $patient->antenatalProfiles[0]->id }}">Delete this profile</a>
