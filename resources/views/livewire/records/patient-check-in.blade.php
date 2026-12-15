@@ -1,6 +1,6 @@
 <div>
     @unless ($patient->visits()->active()->count() > 0)
-        <form wire:submit.prevent="startVisit" method="post">
+        <form wire:confirm="Is the patient in the hospital? Please confirm." wire:submit.prevent="startVisit" method="post">
             @if ($appointment)
                 <div>
                     Check-in for apppointment: {{ $appointment->appointment_date->format('Y-m-d h:i A') }}
