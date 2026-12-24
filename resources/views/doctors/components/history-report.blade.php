@@ -67,7 +67,7 @@
 
 <div class="pt-4">
 <p class="text-lg bold">Treatments & Prescriptions</p>
-@empty($visit->treatments->toArray())
+@empty($visit->prescriptions->toArray())
 <p>No records</p>
 @else
 <table class="table">
