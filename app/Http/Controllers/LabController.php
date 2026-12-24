@@ -71,14 +71,10 @@ class LabController extends Controller
     {
         $this->authorize('viewAny', DocumentationTest::class);
 
-        $Q = DocumentationTest::accessibleBy($request->user())
-            ->selectRaw('testable_type, testable_id, patient_id, MAX(created_at) created_at')
-            ->groupBy('testable_type', 'testable_id', 'patient_id', 'created_at')
-            ->where(function ($q) {
-                $q->where('status', Status::completed->value)->orWhere(function ($query) {
-                    $query->whereNotNull('results');
-                });
-            })->with(['patient', 'testable.visit'])->latest();
+        $Q = DocumentationTest::selectRaw('DISTINCT(patient_id) patient_id, MAX(created_at) created_at')
+            ->orderBy('created_at', 'desc')
+            ->groupBy('patient_id')
+            ->with(['patient']);
 
         return $this->dataTable($request, $Q, [
             function (&$query, $search) {
