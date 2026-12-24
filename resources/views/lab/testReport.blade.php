@@ -16,9 +16,18 @@
                 <div class="col-6"></div>
             </div>
 
-            <div class="mt-2">
-                <div class="card-header py-3">Report</div>
-                @include('lab.components.test-results', ['tests' => $tests])
+            <div class="card-header py-3">Reports</div>
+            <div class="mt-2 grid grid-cols-3 gap-y-4 gap-x-2">
+                {{-- @include('lab.components.test-results', ['tests' => $tests]) --}}
+                @foreach ($tests as $test)
+                    <div class="p-2 border rounded" data-type="{{ explode('\\', $test->testable_type)[2] }}"
+                        data-id="{{ $test->testable_id }}">
+                        <p>Date: {{ $test->created_at?->format('Y-m-d h:i a') }}</p>
+                        <p>Tests: {{ $test->tests_requested }}</p>
+                        <p><a href="{{ route('lab.show-test-report', [$patient, explode('\\', $test->testable_type)[2], $test->testable_id]) }}"
+                                class="link">View Report</a></p>
+                    </div>
+                @endforeach
             </div>
             {{-- <div class="my">
                 <p><b>Comments</b></p>

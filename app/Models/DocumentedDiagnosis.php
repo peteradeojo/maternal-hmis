@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class DocumentedDiagnosis extends Model
 {
@@ -24,5 +25,11 @@ class DocumentedDiagnosis extends Model
     public function consultant()
     {
         return $this->made_by();
+    }
+
+    #[Override]
+    public function __toString()
+    {
+        return $this->diagnoses;
     }
 }

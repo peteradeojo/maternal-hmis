@@ -78,7 +78,6 @@ class LabController extends Controller
                 $q->where('status', Status::completed->value)->orWhere(function ($query) {
                     $query->whereNotNull('results');
                 });
-                // $q->where('results', '!=', null);
             })->with(['patient', 'testable.visit'])->latest();
 
         return $this->dataTable($request, $Q, [
@@ -127,7 +126,17 @@ class LabController extends Controller
     public function testReport(Request $request, Patient $patient)
     {
         $this->authorize('view', $patient);
-        $tests = DocumentationTest::accessibleBy($request->user())->with(['patient'])->where('patient_id', $patient->id)->latest()->get();
+        $tests = DocumentationTest::accessibleBy($request->user())
+            ->with(['testable'])
+            ->groupBy(['testable_type', 'testable_id', 'patient_id'])
+            ->where('patient_id', $patient->id)
+            ->selectRaw("patient_id, testable_type, testable_id,
+                    MAX(created_at) created_at, MAX(updated_at) updated_at,
+STRING_AGG(name, ', ') as tests_requested")
+            ->latest()
+            ->get();
+
+        /* dd($tests); */
 
         return view('lab.testReport', compact('tests', 'patient'));
     }
@@ -248,5 +257,19 @@ class LabController extends Controller
     {
         // dd($admission);
         return view('lab.admissions.tests', compact('admission'));
+    }
+
+    public function getTestReport(Request $request, Patient $patient, string $type, int $id)
+    {
+        $type = "App\\Models\\$type";
+        if (class_exists($type) == false) {
+            return abort(404);
+        }
+
+        $ent = $type::findOrFail($id);
+        /* $tests = $ent->tests->toArray(); */
+        /* dd($tests); */
+
+        return view('exports.test-results', ['visit' => $ent]);
     }
 }

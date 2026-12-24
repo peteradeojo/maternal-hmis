@@ -15,7 +15,8 @@ Route::prefix('/lab')->name('lab.')->middleware(['role:lab', 'datalog'])->group(
     Route::match(['get', 'post'], 'tests/{visit}', [LabController::class, 'viewTests'])->name('view-tests');
     Route::get('tests/{visit}/results', [LabController::class, 'testResults'])->name('test-results');
     Route::match(['get'], 'report/{patient}', [LabController::class, 'testReport'])->name('report-test');
-
+    Route::match(['get'], 'report/{patient}/{type}/{id}', [LabController::class, 'getTestReport'])
+        ->name('show-test-report');
     Route::match(['get', 'post'], 'anc-test/{profile}', [LabController::class, 'antenatalBooking'])->name('test-anc');
 
     // Route::match(['get', 'post'], 'anc-test/{visit}', [LabController::class, 'testAnc'])->name('test-anc');

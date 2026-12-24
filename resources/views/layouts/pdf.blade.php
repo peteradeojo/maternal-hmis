@@ -32,7 +32,6 @@
             </p>
             <p></p>
         </div>
-        <div class="py-8"></div>
         @yield('content')
     </main>
 </body>
