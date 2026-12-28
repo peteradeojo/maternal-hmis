@@ -368,7 +368,7 @@ class PatientsController extends Controller
     {
         $data = $request->validate([
             'description' => 'required|string|max:255',
-            'file' => 'required|file|mimes:pdf|max:20480',
+            'file' => 'required|file|mimes:pdf|max:51600',
         ]);
 
         /**
