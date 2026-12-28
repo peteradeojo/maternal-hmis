@@ -41,4 +41,8 @@ Route::name('records.')->prefix('/records')->middleware(['role:record|admin', 'd
         Route::get('/', [AppointmentsController::class, 'index']);
         Route::get('/{appointment}', [AppointmentsController::class, 'show'])->name('.show');
     });
+
+    Route::post('/patients-archive/{patient}', [PatientsController::class, 'saveArchiveDocument'])->name('save-to-archive');
+    Route::get('/patients-archive/{patient}', [PatientsController::class, 'fetchArchiveDocuments'])->name('fetch-archive');
+    Route::get('/patients-archive/{patient}/{archive}', [PatientsController::class, 'showArchiveDocument'])->name('show-archive');
 });

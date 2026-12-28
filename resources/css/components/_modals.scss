@@ -1,13 +1,13 @@
 .modal {
-    @apply w-screen h-screen grid place-items-center;
+    @apply w-screen h-screen grid place-items-center px-2;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: rgba(0, 0, 0, 0.3);
 
     .content {
-        @apply overflow-y-auto shadow-lg px-4 rounded border-black sm:min-w-[40%] h-[70%];
+        @apply overflow-y-auto shadow-lg px-4 rounded border-black sm:min-w-[50%] min-h-[70%];
 
         @media print {
             width: 100%;

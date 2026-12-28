@@ -10,10 +10,12 @@ use App\Http\Controllers\Controller;
 use App\Models\AntenatalProfile;
 use App\Models\InsuranceOrganization;
 use App\Models\Patient;
+use App\Models\PatientArchive;
 use App\Models\PatientCategory;
 use App\Models\Visit;
 use App\Services\PatientService;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -360,5 +362,47 @@ class PatientsController extends Controller
                 });
             },
         ]);
+    }
+
+    public function saveArchiveDocument(Request $request, Patient $patient)
+    {
+        $data = $request->validate([
+            'description' => 'required|string|max:255',
+            'file' => 'required|file|mimes:pdf|max:20480',
+        ]);
+
+        /**
+         * @var UploadedFile
+         */
+        $file = $request->file('file');
+
+        [$result, $disk] = PatientArchive::uploadDocument($file); // $file->storeAs(path: 'patient-archives', name: $name, options: $disk);
+        try {
+            $archive = PatientArchive::create([
+                'patient_id' => $patient->id,
+                'user_id' => $request->user()->id,
+                'description' => $data['description'],
+                'storage_location' => $disk,
+                'file_url' => $result,
+            ]);
+
+            return back();
+        } catch (\Exception $e) {
+            return back()->withError($e->getMessage());
+        }
+    }
+
+    public function fetchArchiveDocuments(Request $request, Patient $patient)
+    {
+        $archives = PatientArchive::with(['patient', 'user'])->where('patient_id', $patient->id)->latest()->get();
+
+        return response()->json([
+            'data' => $archives,
+        ], 200);
+    }
+
+    public function showArchiveDocument(Request $request, Patient $patient, PatientArchive $archive)
+    {
+        $content = $archive->loadContent();
     }
 }

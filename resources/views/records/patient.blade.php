@@ -6,12 +6,43 @@
 @endphp
 
 @section('content')
-    {{-- <div class="card py px">
-        <a href="{{ route('records.patient.edit', $patient) }}" class="btn btn-red"><u>Edit this patient
-                information</u>.</a>
-    </div> --}}
-
     <x-back-link />
+    <x-modal id="patient-archive-modal">
+        <div class="grid gap-x-4 grid-cols-3">
+            <div class="grid gap-y-4 col-span-1">
+                <p>Data Archive for <b>{{ $patient->pname }}</b></p>
+
+                <form method="post" action="{{ route('records.save-to-archive', $patient) }}" enctype="multipart/form-data">
+                    @csrf
+                    <!-- File Input -->
+                    <div class="form-group">
+                        <input type="file" class="form-control" name="file" accept=".pdf" required />
+                    </div>
+
+                    <div class="form-group">
+                        <span x-data="{ text_length: 0 }">
+                            <textarea required @keyup="text_length = $event.target.value.length" name="description" max="255"
+                                placeholder="Enter a short description" class="form-control"></textarea>
+                            <small x-text="`${text_length}/255`"></small>
+                        </span>
+                    </div>
+
+                    <button type='submit' class='btn justify-self-start bg-primary'>Submit</button>
+                </form>
+
+                <div class="grid gap-y-2">
+                    <div class="font-semibold text-lg">Saved Documents</div>
+                    <div id="archive-list" class="grid grid-cols-3 gap-4">No saved documents</div>
+                </div>
+            </div>
+
+            {{-- Display section --}}
+            <div id="archive-display-view" class="col-span-2">
+                <iframe id="pdf-frame" style="width:100%; height:80vh; border:0"></iframe>
+            </div>
+        </div>
+    </x-modal>
+
     <div class="p-8 bg-white">
         <div class="header">
             {{-- <a href="#" id="checkIn" data-id="{{ $patient->id }}" class="{{ $btnColor }}">Check In</a> --}}
@@ -34,9 +65,34 @@
                 </div>
 
                 @role('record')
-                    <div class="grid grid-cols-2 p-2 gap-2 no-print">
+                    <div class="grid grid-cols-3 grid-rows-2 p-2 gap-2 no-print">
+                        {{-- Edit Patient Details --}}
                         <button
-                            class="rounded border-4 flex flex-col justify-center items-center hover:scale-[1.04] duration-200">
+                            class="rounded col-span-1 col-start-2 bg-teal-400 hover:text-white hover:scale-[1.04] duration-200"
+                            id="edit-patient">
+                            Update patient details <i class="fa fa-edit"></i>
+                        </button>
+
+                        {{-- Patient Data Archive --}}
+                        <a href="#" @click.prevent="$dispatch('open-patient-archive-modal')"
+                            class="grid place-items-center rounded bg-yellow-400 hover:text-white hover:scale-[1.04] duration-200">
+                            <span>View Patient Archive <i class="fa fa-archive"></i></span>
+                        </a>
+
+                        {{-- Start Visit --}}
+                        <button
+                            class="col-span-1 row-start-1 col-start-1 border rounded bg-green-400 hover:text-white hover:scale-[1.04] duration-200"
+                            id="start-visit">
+                            Start a visit <i class="fa fa-user-circle"></i>
+                        </button>
+
+
+                        <button
+                            class="border row-start-2 col-span-1 col-start-1 rounded bg-blue-200 hover:text-white hover:scale-[1.04] duration-200">
+                            Print patient profile <i class="fa fa-address-card"></i>
+                        </button>
+                        <button
+                            class="rounded col-span-2 col-start-2 border-4 flex flex-col justify-center items-center hover:scale-[1.04] duration-200">
                             <span>Visits this year</span>
                             <span class="text-xl font-semibold">
                                 {{ $patient->visits->where('created_at', '>=', date('Y-01-01'))->count() }}
@@ -44,16 +100,6 @@
                             <span>
                                 Last visit: {{ $patient->visits->first()?->created_at }}
                             </span>
-                        </button>
-                        <button class="rounded bg-teal-400 hover:text-white hover:scale-[1.04] duration-200" id="edit-patient">
-                            Update patient details <i class="fa fa-edit"></i>
-                        </button>
-                        <button class="border rounded bg-green-400 hover:text-white hover:scale-[1.04] duration-200"
-                            id="start-visit">
-                            Start a visit <i class="fa fa-user-circle"></i>
-                        </button>
-                        <button class="border rounded bg-blue-200 hover:text-white hover:scale-[1.04] duration-200">
-                            Print patient profile <i class="fa fa-address-card"></i>
                         </button>
                         {{-- <button class="border rounded">
                     </button> --}}
@@ -278,7 +324,52 @@
                             a.find("#global-modal-content").html(err.response.data);
                         })
                 });
-            })
+            });
+        });
+
+
+        function armFirstOpen() {
+            $(document).one('patient-archive-modal-first-open', loadModalData);
+        }
+
+        function loadModalData() {
+            $.ajax({
+                    url: "{{ route('records.fetch-archive', ':id') }}".replace(':id', {{ $patient->id }})
+                })
+                .done(data => {
+                    const el = $("#archive-list");
+                    el.html('');
+                    data.data?.forEach((a) => {
+                        el.append(`<div data-url="${a.public_url}" data-id="${a.id}" class="patient-archive rounded border border-black p-2">
+                        <p>${a.id}</p>
+                        <p>${a.description}</p>
+<small>${formatUTCDate(a.created_at)}</small>
+                        </div>`);
+                    })
+                })
+                .fail(() => armFirstOpen());
+        }
+
+        armFirstOpen();
+
+        let pdfUrl = null;
+        $(document).on('click', '.patient-archive', async function(e) {
+            const data = $(this).data();
+            const res = await axios.get(data.url, {
+                responseType: 'blob',
+            });
+
+            const type = res.headers['content-type'] || '';
+            if (!type.includes('application/pdf')) {
+                throw new Error('Response is not a PDF');
+            }
+
+            if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+            pdfUrl = URL.createObjectURL(new Blob([res.data], {
+                type: 'application/pdf'
+            }));
+
+            document.getElementById('pdf-frame').src = pdfUrl;
         });
     </script>
 @endpush
