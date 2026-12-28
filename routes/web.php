@@ -8,6 +8,7 @@ use App\Http\Controllers\Records\PatientsController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\VisitsController;
 use App\Models\Location;
+use App\Models\PatientArchive;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -91,14 +92,12 @@ Route::middleware(['auth', 'active_users'])->group(function () {
     Route::inertia('/resources/NHIS-Portals', 'Resources/NHIS')->name('resource.nhis');
     Route::post('/resources/NHIS-Portals', function (Request $request) {
         $file = $request->file('portals');
-        // dump($file);
         $file->storeAs('nhis-portals.xlsx');
 
         dispatch(function () {
             Artisan::call('parse-nhis-portals');
         })->delay(5);
 
-        // return response()->json(['ok' => true]);
         return to_route('resource.nhis');
     });
 
@@ -106,5 +105,9 @@ Route::middleware(['auth', 'active_users'])->group(function () {
         Route::get('diagnoses', [ReportsController::class, 'diagnosisReports'])->name('diagnoses');
         Route::get('insurance-activity', [ReportsController::class, 'insuranceReports'])->name('insurance');
         Route::post('diagnoses', [ReportsController::class, 'diagnosisReports'])->name('diagnoses');
+    });
+
+    Route::get('patient-archives/{file}', function (Request $request, PatientArchive $file) {
+        return response()->file(storage_path('app/'.$file->file_url));
     });
 });
