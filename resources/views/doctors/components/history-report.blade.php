@@ -1,4 +1,7 @@
 <p class="text-2xl bold">Medical Report</p>
+
+<x-patient-profile :patient="$visit->patient" />
+
 <div class="col-6">
     <p>Vitals</p>
     <livewire:nurses.vitals :event="$visit" :form="false" />

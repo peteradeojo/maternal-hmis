@@ -36,7 +36,7 @@ class PatientArchive extends Model
     public function publicUrl(): Attribute
     {
         return Attribute::make(
-            get: function ($a) {
+            get: function () {
                 return '/patient-archives/'.$this->id;
                 /* $url = Cache::get("archive-urls:{$this->id}"); */
                 /* if ($url) { */
