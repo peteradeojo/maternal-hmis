@@ -240,4 +240,35 @@ class Visit extends Model implements LocationAware, OperationalEvent
             get: fn () => implode(', ', $this->authorizations->map(fn ($e) => $e->authorization_code)->toArray()),
         );
     }
+
+    public function recordInteraction(User $user, string $code): VisitLog
+    {
+        return VisitLog::firstOrCreate([
+            'code' => $code,
+            'user_id' => $user->id,
+            'visit_id' => $this->id,
+        ], [
+            'code' => $code,
+            'user_id' => $user->id,
+            'visit_id' => $this->id,
+        ]);
+    }
+
+    public function logs()
+    {
+        return $this->hasMany(VisitLog::class, 'visit_id', 'id');
+    }
+
+    public function firstDoctor()
+    {
+        $log = $this->logs()->with('user')->where('code', 'READ_1')->whereHas('user', function ($q) {
+            $q->where('department_id', Department::DOC->value);
+        })->first();
+
+        if (! $log) {
+            return 'Not known';
+        }
+
+        return $log->user;
+    }
 }

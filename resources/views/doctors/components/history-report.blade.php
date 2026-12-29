@@ -10,14 +10,16 @@
 <div class="pt-4">
     <p class="text-lg bold">Patient History</p>
 
+    <p>First doctor to see: {{ $visit->firstDoctor() }}</p>
+
     <table class="table">
         <tbody>
             @forelse ($visit->histories->merge($visit->visit->histories) as $history)
+                {{-- @dump($history->auditLogs) --}}
                 <tr>
                     <td>{{ $history->presentation }}</td>
                     <td>{{ $history->duration }}</td>
                     <td>{{ $history->recorder?->recorder }}</td>
-                    @dump($history->recorder)
                 </tr>
             @empty
                 <p>No records</p>

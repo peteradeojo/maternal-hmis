@@ -30,8 +30,8 @@
                         <th>S/N</th>
                         <th>Name</th>
                         <th>Card Number</th>
+                        <th>Category</th>
                         <th>Date</th>
-                        <th></th>
                         <th></th>
                     </tr>
                 </thead>
@@ -41,8 +41,8 @@
                             <td>{{ $n + 1 }}</td>
                             <td>{!! $visit->patient->p_name !!}</td>
                             <td>{{ $visit->patient->card_number }}</td>
-                            <td>{{ $visit->created_at->format('Y-m-d h:i A') }}</td>
                             <td>{{ $visit->readable_visit_type }}</td>
+                            <td>{{ $visit->created_at->format('Y-m-d h:i A') }}</td>
                             <td><a href="#" data-visit="{{ $visit->id }}" class="show-visit link">View</a></td>
                         </tr>
                     @endforeach

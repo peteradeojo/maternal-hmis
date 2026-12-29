@@ -34,6 +34,8 @@ class PatientsController extends Controller
     public function treat(Request $request, Visit $visit)
     {
         if ($request->method() !== 'POST') {
+            $visit->recordInteraction($request->user(), 'READ_1');
+
             $data = $this->loadAutoCompleteData();
             $visit->patient->load(['visits', 'notes.consultant', 'antenatalProfiles']);
 
