@@ -19,9 +19,9 @@ class VisitSearch extends Component
 
     public function mount()
     {
-        /* $this->from = now()->format('Y-m-d'); */
+        $this->from = now()->format('Y-m-d');
 
-        $this->from = '2026-12-07';
+        /* $this->from = '2026-12-07'; */
         /* $this->to = '2026-12-28'; */
         $this->search();
     }
