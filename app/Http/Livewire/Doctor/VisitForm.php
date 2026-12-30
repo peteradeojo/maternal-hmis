@@ -36,7 +36,7 @@ class VisitForm extends Component
     public function mount($visit)
     {
         $this->visit = $visit;
-        if ($visit->readable_visit_type == 'Antenatal') {
+        if ($visit->readable_visit_type == 'Antenatal' or strtolower($visit->patient->category->name) == 'antenatal') {
             $this->profile = $visit->patient->antenatalProfiles[0];
         }
 
