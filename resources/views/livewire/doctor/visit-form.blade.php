@@ -33,11 +33,11 @@
                 @if ($visit->type == 'Antenatal' || strtolower($visit->patient->category->name) == 'antenatal')
                     <div class="tab py-3 px-2">
                         <p class="text-3xl border-b border-gray-300">Antenatal Booking Details</p>
-                        @isset($profile)
+                        @if (!empty($profile))
                             <livewire:antenatal-profile :profile="$profile" />
                         @else
                             <p>No data here yet.</p>
-                        @endisset
+                        @endif
                     </div>
                 @else
                     <div class="tab">
@@ -71,7 +71,7 @@
             <div class="flex justify-between items-center">
                 @include('components.tabs', [
                     'options' =>
-                        $visit->type || isset($profile) == 'Antenatal'
+                        $visit->type == 'Antenatal' || !empty($profile)
                             ? // ? ['First Visit', 'Follow Up', 'Medical Records']
                             [$visit->first_visit ? 'First Visit' : 'Follow Up', 'Medical Records']
                             : ['Medical Records'],
@@ -82,7 +82,7 @@
             </div>
 
             <div id="actions" class="p-2">
-                @if ($visit->type || isset($profile) == 'Antenatal')
+                @if ($visit->type == 'Antenatal' || !empty($profile))
                     @if ($visit->first_visit)
                         <div class="tab">
                             <livewire:doctor.anc-booking :profile="$profile" :visit="$visit->visit" />
