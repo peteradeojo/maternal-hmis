@@ -8,7 +8,7 @@
 @section('content')
     <x-back-link />
     <x-modal id="patient-archive-modal">
-        <div class="grid gap-x-4 grid-cols-3">
+        <div class="grid py-4 gap-x-4 grid-cols-3">
             <div class="grid gap-y-4 col-span-1">
                 <p>Data Archive for <b>{{ $patient->pname }}</b></p>
 
@@ -340,7 +340,7 @@
                     const el = $("#archive-list");
                     el.html('');
                     data.data?.forEach((a) => {
-                        el.append(`<div data-url="${a.public_url}" data-id="${a.id}" class="patient-archive rounded border border-black p-2">
+                        el.append(`<div data-url="${a.public_url}" data-id="${a.id}" class="patient-archive cursor-pointer rounded border-2 border-black p-2 hover:bg-gray-500/50">
                         <p>${a.id}</p>
                         <p>${a.description}</p>
 <small>${formatUTCDate(a.created_at)}</small>
