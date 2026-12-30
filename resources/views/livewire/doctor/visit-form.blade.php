@@ -71,7 +71,7 @@
             <div class="flex justify-between items-center">
                 @include('components.tabs', [
                     'options' =>
-                        $visit->type == 'Antenatal'
+                        $visit->type || isset($profile) == 'Antenatal'
                             ? // ? ['First Visit', 'Follow Up', 'Medical Records']
                             [$visit->first_visit ? 'First Visit' : 'Follow Up', 'Medical Records']
                             : ['Medical Records'],
@@ -82,7 +82,7 @@
             </div>
 
             <div id="actions" class="p-2">
-                @if ($visit->type == 'Antenatal')
+                @if ($visit->type || isset($profile) == 'Antenatal')
                     @if ($visit->first_visit)
                         <div class="tab">
                             <livewire:doctor.anc-booking :profile="$profile" :visit="$visit->visit" />
